@@ -203,7 +203,15 @@ html.doc .slide{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-s
   width:calc(26px * var(--bs, 1));height:calc(26px * var(--bs, 1));border-radius:999px;display:flex;align-items:center;justify-content:center;
   cursor:pointer;padding:0;transition:background .18s,color .18s}
 .bar button:hover{background:rgba(11,74,50,.08);color:#17754a}
+.bar button[data-act="overview"]{position:relative}
 .bar button svg{width:calc(15px * var(--bs, 1));height:calc(15px * var(--bs, 1));display:block}
+.overview-hint{position:absolute;left:50%;bottom:calc(100% + 7px);display:flex;flex-direction:column;align-items:center;gap:2px;width:156px;color:#6f9d89;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(0);transform-origin:center bottom;transition:opacity .3s ease}
+.overview-hint b{font:500 calc(12px * var(--bs, 1))/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap;letter-spacing:.02em}
+.overview-hint svg{width:calc(18px * var(--bs, 1))!important;height:calc(24px * var(--bs, 1))!important}
+.overview-hint[data-on]{opacity:1;animation:overview-hint-bounce 2.4s ease-in-out 3 both}
+.bar button[data-hint]{animation:overview-button-pulse 2.4s ease-in-out 3 both}
+@keyframes overview-button-pulse{0%{background:transparent;box-shadow:0 0 0 0 rgba(111,157,137,0)}35%{background:rgba(111,157,137,.08);box-shadow:0 0 0 2px rgba(111,157,137,.05)}70%{background:rgba(111,157,137,.05);box-shadow:0 0 0 1px rgba(111,157,137,.03)}100%{background:transparent;box-shadow:0 0 0 0 rgba(111,157,137,0)}}
+@keyframes overview-hint-bounce{0%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-3px)}70%{transform:translateX(-50%) translateY(-1px)}}
 .bar a.ic{appearance:none;border:0;background:transparent;color:rgba(23,117,74,.5);
   width:calc(26px * var(--bs, 1));height:calc(26px * var(--bs, 1));border-radius:999px;display:flex;align-items:center;justify-content:center;
   cursor:pointer;padding:0;transition:background .18s,color .18s;text-decoration:none}
@@ -285,7 +293,7 @@ ${pages}
 </main>
 <div class="bar" role="toolbar" aria-label="演示控制">
   <button type="button" data-act="tips" title="快捷键帮助" aria-label="快捷键帮助"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"></circle></svg></button>
-  <button type="button" data-act="overview" title="概览（O）" aria-label="概览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="1.6"></rect><rect x="13" y="4" width="7" height="7" rx="1.6"></rect><rect x="4" y="13" width="7" height="7" rx="1.6"></rect><rect x="13" y="13" width="7" height="7" rx="1.6"></rect></svg></button>
+  <button type="button" data-act="overview" title="概览（O）" aria-label="概览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="1.6"></rect><rect x="13" y="4" width="7" height="7" rx="1.6"></rect><rect x="4" y="13" width="7" height="7" rx="1.6"></rect><rect x="13" y="13" width="7" height="7" rx="1.6"></rect></svg><span class="overview-hint" aria-hidden="true"><b>点击这里查看全览</b><svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v24"></path><path d="m5 19 7 7 7-7"></path></svg></span></button>
   <a class="ic" href="https://github.com/atian25/trae-campus-slide" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg></a>
   <a class="ic" href="${PDF_URL}" target="_blank" rel="noopener" title="查看 PDF（浏览器内打开）" aria-label="查看 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"></path><path d="m7.5 9.5 4.5 4.5 4.5-4.5"></path><path d="M5 20h14"></path></svg></a>
   <button type="button" data-act="full" title="全屏（F）" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path></svg></button>
@@ -374,6 +382,18 @@ function setPager() {
   if (mode === 'stage') fit();
 }
 
+function maybeShowOverviewHint(previous, next) {
+  const hint = document.querySelector('.overview-hint');
+  const btn = document.querySelector('[data-act="overview"]');
+  if (next !== 1) {                       // 离开第 2 页，提示立即收掉
+    if (hint) hint.removeAttribute('data-on');
+    if (btn) btn.removeAttribute('data-hint');
+    return;
+  }
+  if (previous === 1) return;             // 已在第 2 页：不重复触发
+  if (typeof window.showOverviewHint === 'function') window.showOverviewHint();
+}
+
 function writeHash(i) {
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
 }
@@ -394,7 +414,9 @@ function runBuildIn(slide) {
 /* 舞台模式下切页 */
 function show(i, animate) {
   if (typeof closeLightbox === 'function') closeLightbox();   // 切页时收起放大图
+  const previous = cur;
   cur = clamp(i);
+  maybeShowOverviewHint(previous, cur);
   for (let k = 0; k < slides.length; k++) {
     const sl = slides[k], on = k === cur;
     sl.classList.toggle('on', on);
@@ -859,6 +881,20 @@ if (bar) {
     bar.removeAttribute('data-quiet');
   }
   window.showBarNow = showBar;
+  function showOverviewHint() {
+    const hint = document.querySelector('.overview-hint');
+    if (!hint || cur !== 1) return;
+    hint.removeAttribute('data-on');
+    void hint.offsetWidth;
+    hint.setAttribute('data-on', '');
+    const button = document.querySelector('[data-act="overview"]');
+    if (button) {
+      button.setAttribute('data-hint', '');
+      window.setTimeout(() => button.removeAttribute('data-hint'), 7600);
+    }
+    window.setTimeout(() => hint.removeAttribute('data-on'), 7600);
+  }
+  window.showOverviewHint = showOverviewHint;
   window.addEventListener('click', function (e) {
     if (!e.target.closest('.bar')) tips.removeAttribute('data-on');
   });
@@ -878,7 +914,11 @@ window.addEventListener('resize', function () { if (ovl.classList.contains('on')
 cur = fromHash();
 setMode();
 try { startVideo(); } catch (e) {}   // 首屏直接深链到有视频的页也要播
-window.addEventListener('load', function () { fit(); if (mode === 'doc' && slides[cur]) slides[cur].scrollIntoView({ block: 'start' }); });
+window.addEventListener('load', function () {
+  fit();
+  if (mode === 'doc' && slides[cur]) slides[cur].scrollIntoView({ block: 'start' });
+  if (cur === 1 && typeof window.showOverviewHint === 'function') window.showOverviewHint();
+});
 </script>
 </body>
 </html>`;
