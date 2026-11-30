@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { spawn } from "node:child_process";
 
 const REPO = path.resolve(import.meta.dirname, "..");
 const ROOT = path.join(REPO, "release/site");
@@ -21,6 +22,7 @@ const arg = (name, dflt) => {
 };
 const PORT = Number(arg("port", process.env.PORT || 8765));
 const HOST = arg("host", process.env.HOST || "127.0.0.1");
+const WATCH = argv.includes("--watch");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -41,6 +43,18 @@ if (!fs.existsSync(path.join(ROOT, "index.html"))) {
   console.error("release/site/index.html 不存在，先跑 npm run site");
   process.exit(1);
 }
+
+let buildTimer = null;
+let building = false;
+const rebuild = () => {
+  if (building) return;
+  building = true;
+  const child = spawn(process.execPath, [path.join(REPO, "tools/build-site.mjs")], { cwd: REPO, stdio: "inherit" });
+  child.on("exit", (code) => {
+    building = false;
+    if (code !== 0) console.error(`watch 构建失败（exit ${code}）`);
+  });
+};
 
 http
   .createServer((req, res) => {
@@ -67,5 +81,15 @@ http
     });
   })
   .listen(PORT, HOST, () => {
-    console.log(`预览: http://${HOST}:${PORT}/   （目录 release/site，Ctrl+C 退出）`);
+    console.log(`预览: http://${HOST}:${PORT}/   （目录 release/site${WATCH ? "，watch 模式" : ""}，Ctrl+C 退出）`);
+    if (WATCH) {
+      let pending = false;
+      const watcher = fs.watch(path.join(REPO, "slide/project"), { recursive: true }, () => {
+        if (pending) return;
+        pending = true;
+        clearTimeout(buildTimer);
+        buildTimer = setTimeout(() => { pending = false; rebuild(); }, 350);
+      });
+      process.on("exit", () => watcher.close());
+    }
   });

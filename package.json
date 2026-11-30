@@ -7,7 +7,7 @@
     "deck:open": "node tools/deck.mjs open",
     "deck:render": "node tools/deck.mjs render",
     "site": "node tools/build-site.mjs",
-    "preview": "node tools/serve.mjs",
+    "preview": "node tools/serve.mjs --watch",
     "guide": "node tools/build-style-guide.mjs",
     "doctor": "node tools/doctor.mjs",
     "guard": "node tools/guard-slides.mjs",
